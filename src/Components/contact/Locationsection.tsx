@@ -26,14 +26,14 @@ const ROWS: ContactRow[] = [
   {
     icon: Phone,
     label: "Phone",
-    value: "+254 (0) 700 000 000",
+    value: "+254 (0) 721361550",
     note: "Monday–Friday | 8:00 AM – 5:00 PM (EAT)",
-    href: "tel:+254700000000",
+    href: "tel:+254721361550",
   },
   {
     icon: Building2,
     label: "Head Office",
-    value: "Nairobi, Kenya",
+    value: "Lodwar, Kenya",
     note: "Visit us by appointment.",
   },
 ];
