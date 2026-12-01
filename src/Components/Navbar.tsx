@@ -200,7 +200,7 @@ const RESEARCH_MENU: MegaMenuConfig = {
           title: "Resource Library",
           description:
             "Access datasets, toolkits, reports, and downloadable resources.",
-          href: "/research/library",
+          href: "/research/resource-library",
         },
       ],
     },
