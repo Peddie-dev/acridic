@@ -159,14 +159,14 @@ const RESEARCH_MENU: MegaMenuConfig = {
           title: "Research Impact",
           description:
             "See how our research influences policy, institutions, and communities.",
-          href: "/#impact",
+          href: "/research/impact",
         },
         {
           icon: UserRound,
           title: "Research Team",
           description:
             "Meet the experts driving multidisciplinary research and innovation.",
-          href: "/about#leadership",
+          href: "/research/team",
         },
       ],
     },

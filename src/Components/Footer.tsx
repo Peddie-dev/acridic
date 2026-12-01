@@ -53,7 +53,7 @@ export default function Footer() {
       />
       <div
         aria-hidden
-        className="pointer-events-none absolute -top-[6%] -right-[3%] h-[112%] w-[70%] max-w-none"
+        className="pointer-events-none absolute -top-[6%] -right-[3%] hidden h-[112%] w-[70%] max-w-none lg:block"
       >
         <Image
           src="/images/footer-africa-silhouette-v2.png"
@@ -64,13 +64,13 @@ export default function Footer() {
         />
       </div>
 
-      <div className="relative mx-auto max-w-[1440px] px-5 pt-10 sm:px-10 lg:px-20 lg:pt-[50px]">
+      <div className="relative mx-auto max-w-[1440px] pb-0 px-5 pt-10 sm:px-10 lg:px-[clamp(2.5rem,5.55vw,5rem)] lg:pt-[50px]">
         <div className="mx-auto flex max-w-[615px] flex-col items-center text-center">
           <span className="flex items-center gap-2 text-[12px] font-medium uppercase leading-[19px] tracking-[0.08em] text-[#16A34A] lg:text-[14px]">
             <span className="h-1 w-1 shrink-0 rounded-full bg-[#1E293B]" />
             Let&apos;s Collaborate
           </span>
-          <h2 className="mt-6 text-[32px] font-bold leading-[110%] tracking-[-0.02em] text-[#16233B] sm:text-[40px] lg:text-[48px]">
+          <h2 className="mt-6 text-[26px] font-bold leading-[115%] tracking-[-0.02em] text-[#16233B] sm:text-[40px] lg:text-[clamp(40px,3.34vw,48px)]">
             Let&apos;s Build Africa&apos;s
             <br />
             <span className="text-[#16A34A]">Future Together.</span>
@@ -82,7 +82,7 @@ export default function Footer() {
           <div className="mt-[30px] flex w-full flex-col items-stretch gap-4 sm:w-auto sm:flex-row sm:items-center sm:justify-center sm:gap-[23px]">
             <Link
               href="/partner-with-us"
-              className="inline-flex h-14 items-center justify-center gap-3 rounded-[14px] border border-[#16A34A] bg-[#16A34A] px-5 text-[16px] font-semibold leading-[27px] text-white hover:bg-[#15803d] sm:h-[72px] sm:px-5 sm:text-[20px]"
+              className="inline-flex h-16 items-center justify-center gap-3 rounded-[14px] border border-[#16A34A] bg-[#16A34A] px-5 text-[16px] font-semibold leading-[27px] text-white hover:bg-[#15803d] sm:h-[72px] sm:px-5 sm:text-[20px]"
             >
               <Send size={24} strokeWidth={1.75} />
               Become a Partner
@@ -90,7 +90,7 @@ export default function Footer() {
             </Link>
             <Link
               href="/contact"
-              className="inline-flex h-14 items-center justify-center gap-3 rounded-[14px] border-2 border-[#16A34A] bg-white px-5 text-[16px] font-semibold leading-[27px] text-[#1E293B] hover:bg-white sm:h-[72px] sm:px-5 sm:text-[20px]"
+              className="inline-flex h-16 items-center justify-center gap-3 rounded-[14px] border-2 border-[#16A34A] bg-white px-5 text-[16px] font-semibold leading-[27px] text-[#1E293B] hover:bg-white sm:h-[72px] sm:px-5 sm:text-[20px]"
             >
               <Mail size={24} strokeWidth={1.75} />
               Contact Us
@@ -98,15 +98,15 @@ export default function Footer() {
             </Link>
           </div>
 
-          <div className="mt-5 flex w-full max-w-[611px] flex-col gap-4 rounded-[28px] bg-[#E5F2EA] px-4 py-4 sm:mt-6 sm:flex-row sm:items-center sm:justify-center sm:gap-0 sm:rounded-full sm:px-3 sm:py-5">
+          <div className="mt-5 grid w-full max-w-[611px] grid-cols-2 gap-4 rounded-[24px] bg-[#E5F2EA] p-5 sm:mt-6 sm:flex sm:flex-row sm:items-center sm:justify-center sm:gap-0 sm:rounded-full sm:px-3 sm:py-5">
             {PILLS.map((item, index) => {
               const Icon = item.icon;
               return (
-                <div key={item.label} className="flex items-center sm:h-[64px]">
+                <div key={item.label} className={`flex items-center sm:h-[64px] ${index === 1 ? "border-l border-[rgba(203,213,225,0.7)] pl-4 sm:border-0 sm:pl-0" : ""}`}>
                   {index > 0 && (
                     <span
                       aria-hidden
-                      className="mx-3 hidden h-10 w-px bg-[rgba(203,213,225,0.48)] sm:mx-[19px] sm:block"
+                      className="mx-3 hidden h-16 w-px bg-[rgba(203,213,225,0.48)] sm:mx-[19px] sm:block"
                     />
                   )}
                   <div className="flex items-center gap-1.5 sm:gap-[5px]">
@@ -123,8 +123,8 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="relative z-10 mt-10 grid grid-cols-1 gap-8 pb-8 lg:mt-12 lg:grid-cols-[303px_minmax(0,1fr)_minmax(0,1fr)_minmax(0,0.9fr)_minmax(240px,1.35fr)] lg:items-start lg:gap-[46px] lg:pb-9">
-          <Link href="/" className="flex items-center gap-[7px]">
+        <div className="relative z-10 mt-16 grid grid-cols-2 gap-x-6 gap-y-8 px-5 pb-8 lg:px-0 lg:mt-[clamp(56px,11.3vw,163px)] lg:grid-cols-3 lg:gap-x-8 lg:gap-y-10 xl:grid-cols-[minmax(0,303px)_minmax(0,150px)_minmax(0,150px)_minmax(0,150px)_minmax(0,361px)] xl:justify-between xl:gap-x-6 2xl:gap-x-10 lg:items-start lg:pb-0">
+          <Link href="/" className="col-span-2 flex items-center justify-center gap-[7px] lg:col-span-3 lg:justify-start xl:col-span-1">
             <AfricaMark
               width={115}
               height={124}
@@ -142,9 +142,9 @@ export default function Footer() {
 
           <FooterCol title="Quick Links" links={QUICK_LINKS} />
           <FooterCol title="Resources" links={RESOURCES} />
-          <div>
+          <div className="col-span-2 lg:col-span-1">
             <ColHeading>Connect</ColHeading>
-            <ul className="mt-4 flex flex-col gap-3">
+            <ul className="mt-[14px] grid grid-cols-2 gap-x-4 gap-y-4 lg:flex lg:flex-col lg:gap-3">
               {SOCIAL.map((item) => {
                 const Icon = item.icon;
                 return (
@@ -161,28 +161,28 @@ export default function Footer() {
               })}
             </ul>
           </div>
-          <div>
+          <div className="col-span-2 lg:col-span-3 xl:col-span-1">
             <ColHeading>Stay Updated</ColHeading>
-            <p className="mt-4 max-w-[280px] text-[14px] font-medium leading-[150%] tracking-[0.02em] text-[#64748B]">
+            <p className="mt-[14px] max-w-[420px] xl:max-w-[361px] text-[14px] font-medium leading-[150%] tracking-[0.02em] text-[#64748B]">
               Receive the latest research publications, policy briefs, project updates, and upcoming
               events directly in your inbox.
             </p>
-            <form className="mt-4 flex h-12 items-center gap-3 rounded-full border border-[#E2E8F0] bg-white px-5 shadow-[0px_8px_24px_rgba(12,25,48,0.04)] sm:h-[52px]">
+            <form className="mt-4 flex h-14 w-full items-center gap-3 rounded-[14px] border border-[#E2E8F0] bg-white p-5 xl:w-[361px] xl:max-w-none lg:max-w-[420px]">
               <input
                 type="email"
                 name="email"
                 placeholder="Enter your Email"
-                className="min-w-0 flex-1 bg-transparent text-[14px] font-medium text-[#1E293B] outline-none placeholder:text-[#94A3B8] sm:text-base"
+                className="min-w-0 flex-1 bg-transparent text-base font-semibold text-[#1E293B] outline-none placeholder:text-[#64748B]"
               />
               <button type="submit" aria-label="Subscribe" className="text-[#16A34A]">
-                <ArrowRight size={22} strokeWidth={2} />
+                <ArrowRight size={24} strokeWidth={2} />
               </button>
             </form>
           </div>
         </div>
       </div>
 
-      <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-[96px] sm:h-[108px] lg:h-[120px]">
+      <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-[170px] sm:h-[108px] lg:h-[120px]">
         <Image
           src="/images/footer-trees-v2.png"
           alt=""
@@ -192,18 +192,23 @@ export default function Footer() {
         />
         <div className="absolute inset-x-0 top-0 h-8 bg-gradient-to-b from-[#E8F5EC] to-transparent" />
       </div>
-      <div className="relative z-10 flex h-8 items-center justify-between gap-3 px-5 text-[12px] font-medium leading-[19px] text-[#64748B] sm:h-9 sm:px-10 sm:text-[14px] lg:px-20">
-        <p>© 2026 ACRIDC. All rights reserved.</p>
-        <div className="flex flex-wrap items-center gap-4 sm:gap-5">
-          <Link href="/privacy" className="hover:text-[#16A34A]">
-            Privacy Policy
-          </Link>
-          <Link href="/terms" className="hover:text-[#16A34A]">
-            Terms of Use
-          </Link>
-          <Link href="/accessibility" className="hover:text-[#16A34A]">
-            Accessibility
-          </Link>
+      <div className="relative z-10 mt-10 px-5 pb-12 sm:px-10 lg:mt-10 lg:px-[clamp(2.5rem,5.55vw,5rem)] lg:pb-8">
+        <div className="hidden border-t border-[#E2E8F0] lg:block lg:pt-8" />
+        <div className="flex flex-col items-center gap-3 py-2 sm:flex-row sm:justify-between text-[12px] font-medium leading-[19px] tracking-[0.02em] text-[#64748B] sm:text-[14px] lg:py-0">
+          <p>© 2026 ACRIDC. All rights reserved.</p>
+          <div className="flex flex-wrap items-center gap-5">
+            <Link href="/privacy" className="hover:text-[#16A34A]">
+              Privacy Policy
+            </Link>
+            <span aria-hidden className="h-5 w-px bg-[#CBD5E1]" />
+            <Link href="/terms" className="hover:text-[#16A34A]">
+              Terms of Use
+            </Link>
+            <span aria-hidden className="h-5 w-px bg-[#CBD5E1]" />
+            <Link href="/accessibility" className="hover:text-[#16A34A]">
+              Accessibility
+            </Link>
+          </div>
         </div>
       </div>
     </footer>
@@ -231,7 +236,7 @@ function FooterCol({
   return (
     <div>
       <ColHeading>{title}</ColHeading>
-      <ul className="mt-4 flex flex-col gap-3">
+      <ul className="mt-[14px] flex flex-col gap-3">
         {links.map((link) => (
           <li key={link.label}>
             <Link
