@@ -1,11 +1,12 @@
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Building2, Mail, Phone, type LucideIcon } from "lucide-react";
 
 const MAPS_URL =
-  "https://www.google.com/maps/search/?api=1&query=Riverside+Drive+Nairobi+Kenya";
+  "https://www.google.com/maps/search/?api=1&query=Lodwar+Kenya";
+const EMBED_URL =
+  "https://maps.google.com/maps?q=Lodwar,+Kenya&z=13&output=embed";
 const DIRECTIONS_URL =
-  "https://www.google.com/maps/dir/?api=1&destination=Riverside+Drive+Nairobi+Kenya";
+  "https://www.google.com/maps/dir/?api=1&destination=Lodwar+Kenya";
 
 interface ContactRow {
   icon: LucideIcon;
@@ -52,7 +53,7 @@ export default function LocationSection() {
             Visit Our Office
           </h2>
           <p className="mt-3 max-w-[300px] text-[15px] leading-relaxed text-[color:var(--body)]">
-            Our headquarters is located in Nairobi, Kenya, where our
+            Our headquarters is located in Lodwar, Kenya, where our
             multidisciplinary team works.
           </p>
 
@@ -101,21 +102,24 @@ export default function LocationSection() {
         </div>
 
         {/* Map */}
-        <a
-          href={MAPS_URL}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="Open the ACRIDC Africa office in Google Maps"
-          className="relative block min-h-[320px] overflow-hidden rounded-3xl bg-slate-100 lg:min-h-[580px]"
-        >
-          <Image
-            src="/images/contact-map.png"
-            alt="Map showing the ACRIDC Africa office on Riverside Drive, Nairobi"
-            fill
-            sizes="(min-width: 1024px) 70vw, 100vw"
-            className="object-cover"
+        <div className="relative min-h-[320px] overflow-hidden rounded-3xl bg-slate-100 lg:min-h-[580px]">
+          <iframe
+            title="Map showing the ACRIDC Africa head office in Lodwar, Kenya"
+            src={EMBED_URL}
+            className="absolute inset-0 h-full w-full border-0"
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+            allowFullScreen
           />
-        </a>
+          <a
+            href={MAPS_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="absolute bottom-4 left-4 rounded-lg bg-white px-4 py-2 text-xs font-semibold text-[color:var(--heading)] shadow-md hover:text-[color:var(--emerald)]"
+          >
+            Open in Google Maps
+          </a>
+        </div>
       </div>
     </section>
   );
